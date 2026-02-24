@@ -1,0 +1,284 @@
+.islamic-bg {
+    background: radial-gradient(circle, #003d3a 0%, #002e2c 100%);
+    background-attachment: fixed;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.3); /* Thin Gold Border */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.timer-bar {
+    transition: width 1s linear;
+    background: #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+.correct-anim {
+    animation: pulseGreen 0.5s;
+}
+
+.wrong-anim {
+    animation: shakeRed 0.5s;
+}
+
+@keyframes pulseGreen {
+    0% { background-color: #10b981; transform: scale(1); }
+    50% { background-color: #34d399; transform: scale(1.05); }
+    100% { background-color: #10b981; transform: scale(1); }
+}
+
+@keyframes shakeRed {
+    0%, 100% { transform: translateX(0); background-color: #d32f2f; }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #d4af37 rgba(0, 46, 44, 0.2);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0, 46, 44, 0.2);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+    background: #004d40;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #d4af37;
+}
+
+.map-node {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.map-node:hover:not(:disabled) {
+    transform: scale(1.15);
+    z-index: 20;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+.map-node:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(100%);
+}
+
+.animate-bounce-slow {
+    animation: bounce-slow 3s infinite;
+}
+
+@keyframes bounce-slow {
+    0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+    50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+}
+
+/* Button Minimalist */
+.btn-gold {
+    background: #d4af37;
+    color: #002e2c;
+    transition: all 0.2s;
+}
+.btn-gold:hover {
+    background: #f2d472;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+.btn-gold:active {
+    transform: translateY(0);
+}
+
+/* Instruction Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    background: rgba(0, 30, 28, 0.95);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    border-radius: 24px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    transform: scale(0.95);
+    animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes modalPop {
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    text-align: right;
+}
+
+.modal-list li {
+    position: relative;
+    padding-right: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.modal-list li::before {
+    content: "•";
+    color: #d4af37;
+    font-size: 1.5rem;
+    position: absolute;
+    right: 0;
+    top: -0.2rem;
+}
+
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.custom-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #475569;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+input[type="checkbox"]:checked + .custom-checkbox {
+    background: #d4af37;
+    border-color: #d4af37;
+}
+
+input[type="checkbox"]:checked + .custom-checkbox::after {
+    content: "✓";
+    color: #002e2c;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    /* Typography */
+    html {
+        font-size: 14px;
+    }
+    
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+
+    /* Layout */
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Flex Containers Wrap - Apply selectively or use utility classes in HTML ideally, 
+       but here we force wrap for larger layouts while trying to preserve small components */
+    .flex {
+        flex-wrap: wrap;
+    }
+    
+    /* Prevent wrapping for small UI elements */
+    .flex.items-center, 
+    .flex.gap-1, 
+    .flex.gap-2, 
+    .flex.gap-3,
+    .flex.gap-4 {
+        flex-wrap: nowrap;
+    }
+
+    /* Game Map - Horizontal Scroll */
+    .game-map-container {
+        display: flex;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        justify-content: flex-start !important;
+        gap: 15px;
+        padding: 0 20px 15px 20px !important; /* Added padding */
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+        white-space: nowrap;
+    }
+    
+    .game-map-container::-webkit-scrollbar {
+        display: none; /* Chrome/Safari */
+    }
+    
+    .dotted-trail {
+        display: none; /* Hide trail on mobile */
+    }
+
+    /* Scaling on small screens */
+    @media (max-width: 480px) {
+        .level-btn {
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important; /* Prevent shrinking */
+            min-height: 40px !important;
+            font-size: 1rem !important;
+            border-width: 3px !important;
+        }
+    }
+
+    /* Buttons - Finger Friendly */
+    button, .btn, input, select {
+        min-height: 44px;
+    }
+    
+    /* Admin Panel */
+    .hide-on-mobile {
+        display: none !important;
+    }
+    
+    .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Adjust Modal */
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+}

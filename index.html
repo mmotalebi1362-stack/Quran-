@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترنم قرآن - بازی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            teal: '#004d40', // Rich Teal (Card/Panel)
+                            dark: '#002e2c', // Dark Teal Deep (Main BG)
+                            gold: '#d4af37', // Gold
+                            goldHover: '#f2d472', // Lighter Gold
+                            surface: '#004d40', // Same as teal for now, or slightly different
+                            accentRed: '#d32f2f',
+                            accentOrange: '#ff8c00',
+                            accentYellow: '#ffd700'
+                        }
+                    },
+                    fontFamily: { sans: ['Vazirmatn', 'sans-serif'] },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(to right, #d4af37, #f2d472)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden min-h-screen relative selection:bg-brand-teal selection:text-white islamic-bg">
+    <div id="app" class="relative z-10 container mx-auto px-4 py-8 min-h-screen flex flex-col items-center justify-center"></div>
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
+    <script src="./script.js"></script>
+</body>
+</html>
